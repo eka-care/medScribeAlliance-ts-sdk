@@ -401,7 +401,7 @@ interface RecordingOptions {
 | `getCurrentSession()` | `CreateSessionResponse \| null` | Get the active session if any. |
 | `updateSession(request, sessionId?)` | `SDKResult<PatchSessionResponse>` | Patch session (patient details, status, etc.). |
 | `processTemplate(templateId, sessionId?)` | `SDKResult<ProcessTemplateResponse>` | Trigger processing for a specific template. |
-| `cancelSession(sessionId?)` | `SDKResult<PatchSessionResponse>` | Cancel session (stops recorder, no server processing). |
+| `cancelSession(sessionId?, { keepAlive? })` | `SDKResult<PatchSessionResponse>` | Cancel session (stops recorder, no server processing). `keepAlive: true` lets the request survive page unload. |
 
 ### Discovery
 

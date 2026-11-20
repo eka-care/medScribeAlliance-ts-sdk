@@ -190,6 +190,10 @@ export class HttpTransport implements ITransport {
       credentials: isExternalUpload ? 'omit' : 'include',
     };
 
+    if (config.keepAlive) {
+      init.keepalive = true;
+    }
+
     if (config.isUpload && config.uploadFormFields) {
       // Multipart: form fields first, file last.
       const formData = new FormData();

@@ -387,10 +387,13 @@ export class ScribeClient {
    */
   async updateSession(
     request: PatchSessionRequest,
-    sessionId?: string
+    sessionId?: string,
+    options?: { keepAlive?: boolean }
   ): Promise<SDKResult<PatchSessionResponse>> {
     const baseUrl = this.getEffectiveBaseUrl();
-    return this.wrapResult(() => this.sessionManager.patchSession(baseUrl, request, sessionId));
+    return this.wrapResult(() =>
+      this.sessionManager.patchSession(baseUrl, request, sessionId, options)
+    );
   }
 
   /**
@@ -411,7 +414,10 @@ export class ScribeClient {
    * Cancel a session by setting both user_status and processing_status to 'cancelled'.
    * Uses the current active session if no sessionId is provided.
    */
-  async cancelSession(sessionId?: string): Promise<SDKResult<PatchSessionResponse>> {
+  async cancelSession(
+    sessionId?: string,
+    options?: { keepAlive?: boolean }
+  ): Promise<SDKResult<PatchSessionResponse>> {
     // Capture session ID before cleanup clears it
     const resolvedSessionId =
       sessionId ??
@@ -435,7 +441,8 @@ export class ScribeClient {
 
     return this.updateSession(
       { user_status: 'cancelled', processing_status: 'cancelled' },
-      resolvedSessionId
+      resolvedSessionId,
+      options
     );
   }
 

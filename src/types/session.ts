@@ -121,6 +121,7 @@ export interface PatchSessionRequest {
   language_hint?: string[];
   transcript_language?: string;
   templates?: string[];
+  conversation_id?: string;
 }
 
 export interface PatchSessionResponse {

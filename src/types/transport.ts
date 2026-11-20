@@ -19,6 +19,8 @@ export interface TransportRequest {
   /** Additional HTTP status codes to treat as success (not throw). */
   acceptStatuses?: number[];
   maxRetries?: number;
+  /** Sets fetch keepalive so the request survives page unload. */
+  keepAlive?: boolean;
 }
 
 export interface TransportResponse<T = any> {

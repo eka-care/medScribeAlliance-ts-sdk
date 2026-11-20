@@ -56,6 +56,7 @@ export const PatchSessionRequestSchema = z.object({
   language_hint: z.array(z.string()).optional(),
   transcript_language: z.string().optional(),
   templates: z.array(z.string()).optional(),
+  conversation_id: z.string().optional(),
 });
 
 // --- Response schemas ---

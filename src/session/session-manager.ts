@@ -205,7 +205,8 @@ export class SessionManager {
   async patchSession(
     baseUrl: string,
     request: PatchSessionRequest,
-    sessionId?: string
+    sessionId?: string,
+    options?: { keepAlive?: boolean }
   ): Promise<ApiCallResult<PatchSessionResponse>> {
     try {
       const id = sessionId ?? this.currentSession?.session_id;
@@ -227,6 +228,7 @@ export class SessionManager {
         method: 'PATCH',
         url,
         body: request,
+        keepAlive: options?.keepAlive,
       });
 
       this.validator.validatePatchSessionResponse(response.data);
