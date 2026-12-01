@@ -21,6 +21,10 @@ export interface RecordingOptions {
   sessionMode?: string;
   patientDetails?: PatientDetails;
   sessionId?: string;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source
+  sourceId?: string;
   /** Optional API version; sent as a `version` query param on the create-session request. */
   version?: string;
 }
