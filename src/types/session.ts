@@ -23,6 +23,10 @@ export interface CreateSessionRequest {
   session_mode?: string;
   patient_details?: PatientDetails;
   session_id?: string;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 }
 
 // Provider-specific upload payload; interpreted by the StorageProvider
@@ -71,6 +75,10 @@ export interface GetSessionStatusResponse {
   patient_details?: PatientDetails;
   message?: string;
   upload_url?: SessionUploadInfo;
+  // Where the session was started, e.g. SCRIBE or EMR
+  source?: string;
+  // The id of the session's origin in that source, e.g. the session or appointment id
+  source_id?: string;
 }
 
 export interface TemplateEntry {

@@ -29,6 +29,8 @@ export const CreateSessionRequestSchema = z.object({
     })
     .optional(),
   session_id: z.string().optional(),
+  source: z.string().optional(),
+  source_id: z.string().optional(),
 });
 
 export type ValidatedCreateSessionRequest = z.infer<typeof CreateSessionRequestSchema>;

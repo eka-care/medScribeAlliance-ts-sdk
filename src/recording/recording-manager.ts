@@ -149,6 +149,8 @@ export class RecordingManager {
       session_mode: options.sessionMode,
       patient_details: options.patientDetails,
       session_id: options.sessionId,
+      source: options.source,
+      source_id: options.sourceId,
     };
 
     try {
