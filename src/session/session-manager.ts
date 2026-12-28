@@ -221,7 +221,7 @@ export class SessionManager {
       const url = `${baseUrl}/sessions/${id}`;
 
       if (this.debug) {
-        console.log('[ScribeSDK] Patching session:', id, request);
+        console.log('[ScribeSDK] Patching session:', id);
       }
 
       const response = await this.transport.request<PatchSessionResponse>({
