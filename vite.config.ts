@@ -8,8 +8,10 @@
 
 import { defineConfig } from 'vite';
 import path from 'path';
+import { version } from './package.json';
 
 export default defineConfig({
+  define: { __SDK_VERSION__: JSON.stringify(version) },
   build: {
     lib: {
       entry: path.resolve(__dirname, 'src/index.ts'),

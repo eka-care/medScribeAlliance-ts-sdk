@@ -15,6 +15,9 @@
 
 const WORKER_FILE_NAME = 'worker.bundle.js';
 
+// Replaced with the package.json version at build time (see vite.config.ts)
+declare const __SDK_VERSION__: string;
+
 declare global {
   interface Window {
     __MEDSCRIBE_WORKER_URL__?: string;
@@ -69,7 +72,7 @@ export function getWorkerUrl(): string {
  * Useful when the worker file is on a CDN (SharedWorker requires same-origin).
  *
  * @param url - URL to fetch the worker script from.
- *              Defaults to jsDelivr CDN for this package.
+ *              Defaults to jsDelivr CDN, pinned to this package's version.
  * @returns A blob URL that can be used as workerScriptUrl
  *
  * @example
@@ -83,7 +86,8 @@ export function getWorkerUrl(): string {
  */
 export async function createWorkerBlobUrl(url?: string): Promise<string> {
   const fetchUrl =
-    url ?? `https://cdn.jsdelivr.net/npm/med-scribe-alliance-ts-sdk/dist/${WORKER_FILE_NAME}`;
+    url ??
+    `https://cdn.jsdelivr.net/npm/med-scribe-alliance-ts-sdk@${__SDK_VERSION__}/dist/${WORKER_FILE_NAME}`;
 
   const response = await fetch(fetchUrl);
   if (!response.ok) {

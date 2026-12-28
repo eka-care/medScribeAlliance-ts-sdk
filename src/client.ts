@@ -49,6 +49,7 @@ import type {
   RetryUploadResult,
   UploadAudioFileResult,
 } from './types/recording';
+import { isInsecureUrl } from './utils/is-insecure-url';
 import { uploadFileToStorage } from './storage/upload-file';
 import { resolveStorageProvider, hasUploadPayload } from './storage/resolve-provider';
 
@@ -680,6 +681,9 @@ export class ScribeClient {
   private validateConfig(config: ScribeSDKConfig): void {
     if (!config.baseUrl) {
       throw new ValidationError('baseUrl is required');
+    }
+    if (isInsecureUrl(config.baseUrl)) {
+      throw new ValidationError('baseUrl must use https (http is allowed only for localhost)');
     }
   }
 }
