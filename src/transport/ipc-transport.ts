@@ -42,6 +42,7 @@ export class IpcTransport implements ITransport {
   >();
   private accessToken?: string;
   private flavour?: string;
+  private clientId?: string;
   private debug: boolean;
   private correlationCounter = 0;
 
@@ -54,12 +55,14 @@ export class IpcTransport implements ITransport {
     bridge: IpcBridge;
     accessToken?: string;
     flavour?: string;
+    clientId?: string;
     debug?: boolean;
     onUnauthorized?: () => Promise<string | undefined>;
   }) {
     this.bridge = options.bridge;
     this.accessToken = options.accessToken;
     this.flavour = options.flavour;
+    this.clientId = options.clientId;
     this.debug = options.debug ?? false;
     this.onUnauthorized = options.onUnauthorized;
 
@@ -205,6 +208,9 @@ export class IpcTransport implements ITransport {
       }
       if (this.flavour) {
         headers['flavour'] = this.flavour;
+      }
+      if (this.clientId) {
+        headers['client-id'] = this.clientId;
       }
       const timezone = getCurrentTimezone();
       if (timezone) {

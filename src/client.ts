@@ -94,6 +94,7 @@ export class ScribeClient {
       {
         debug: this.config.debug,
         flavour: this.config.flavour,
+        clientId: this.config.clientId,
         workerConfig: this.resolveWorkerConfig(),
       }
     );
@@ -628,6 +629,7 @@ export class ScribeClient {
         bridge: this.config.ipcTransport,
         accessToken: this.config.accessToken,
         flavour: this.config.flavour,
+        clientId: this.config.clientId,
         debug: this.config.debug,
         onUnauthorized,
       });
@@ -636,6 +638,7 @@ export class ScribeClient {
     return new HttpTransport({
       accessToken: this.config.accessToken,
       flavour: this.config.flavour,
+      clientId: this.config.clientId,
       debug: this.config.debug,
       onUnauthorized,
     });

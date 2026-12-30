@@ -36,4 +36,10 @@ export interface ScribeSDKConfig {
    * Server uses this to route or tag requests per deployment variant.
    */
   flavour?: string;
+
+  /**
+   * Optional client identifier. When set, the SDK sends it as the
+   * `client-id` header on the same requests as `flavour`.
+   */
+  clientId?: string;
 }

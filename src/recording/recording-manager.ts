@@ -59,6 +59,8 @@ export interface RecordingManagerConfig {
   debug?: boolean;
   /** Optional `flavour` identifier — sent as a header on chunk upload requests. */
   flavour?: string;
+  /** Optional client identifier — sent as the `client-id` header on chunk upload requests. */
+  clientId?: string;
 }
 
 export class RecordingManager {
@@ -862,6 +864,9 @@ export class RecordingManager {
     }
     if (this.config.flavour) {
       headers['flavour'] = this.config.flavour;
+    }
+    if (this.config.clientId) {
+      headers['client-id'] = this.config.clientId;
     }
     const timezone = getCurrentTimezone();
     if (timezone) {
