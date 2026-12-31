@@ -275,10 +275,11 @@ export class HttpTransport implements ITransport {
     }
 
     if (status === HttpStatus.FORBIDDEN) {
-      throw new ForbiddenError(errorMessage, {
-        url: config.url,
-        ...errorBody?.error?.details,
-      });
+      throw new ForbiddenError(
+        errorMessage,
+        { url: config.url, ...errorBody?.error?.details },
+        errorBody?.error?.code
+      );
     }
 
     if (status === HttpStatus.NOT_FOUND) {

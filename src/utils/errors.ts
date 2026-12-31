@@ -66,9 +66,11 @@ export class AuthenticationError extends ScribeError {
   }
 }
 
+// `code` is the server's own code, or 'forbidden' when it sent none.
 export class ForbiddenError extends ScribeError {
-  constructor(message: string, details?: Record<string, any>) {
-    super(message, ErrorCode.FORBIDDEN, HttpStatus.FORBIDDEN, details);
+  constructor(message: string, details?: Record<string, any>, serverCode?: unknown) {
+    const code = typeof serverCode === 'string' && serverCode ? serverCode : ErrorCode.FORBIDDEN;
+    super(message, code, HttpStatus.FORBIDDEN, details);
     this.name = 'ForbiddenError';
   }
 }

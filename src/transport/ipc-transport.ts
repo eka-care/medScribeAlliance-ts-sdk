@@ -328,10 +328,11 @@ export class IpcTransport implements ITransport {
     }
 
     if (status === HttpStatus.FORBIDDEN) {
-      throw new ForbiddenError(errorMessage, {
-        url: config.url,
-        ...body?.error?.details,
-      });
+      throw new ForbiddenError(
+        errorMessage,
+        { url: config.url, ...body?.error?.details },
+        body?.error?.code
+      );
     }
 
     if (status === HttpStatus.NOT_FOUND) {

@@ -620,7 +620,7 @@ console.log(result.data.session_id);
 | `ScribeError` | — | Base error class |
 | `ValidationError` | 400 | Invalid request or config |
 | `AuthenticationError` | 401 | Auth failed (after token refresh attempt) |
-| `ForbiddenError` | 403 | Access denied |
+| `ForbiddenError` | 403 | Access denied. `code` is the server's own code, or `forbidden` when it sent none |
 | `SessionNotFoundError` | 404 | Session doesn't exist |
 | `SessionExpiredError` | 410 | Session expired |
 | `RateLimitError` | 429 | Rate limit exceeded |
